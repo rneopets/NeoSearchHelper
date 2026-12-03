@@ -813,6 +813,11 @@ if (isBeta) {
             addOrRefresh(element);
         });
 
+        // Snow Faerie special case?
+        $(".sf-slot-name").each(function (index, element) {
+            addOrRefresh(element);
+        });
+
         // name paragraph directly after an .item-img wrapper, with or without an item-name class
         $(".item-img + p > b").each(function (index, element) {
             addOrRefresh(element);
@@ -936,6 +941,7 @@ if (isBeta) {
     if (inPath("/winter/snowfaerie")) {
         genericQuest();
         $(document).ajaxSuccess(genericQuest);
+        $(document).on("click", ".sf-item-reroll, #sf-reroll-all", genericQuest);
     }
 
     // Esophagor
